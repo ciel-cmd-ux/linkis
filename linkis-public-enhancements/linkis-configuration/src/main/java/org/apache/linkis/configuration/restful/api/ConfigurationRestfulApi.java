@@ -638,6 +638,100 @@ public class ConfigurationRestfulApi {
     return Message.ok();
   }
 
+  @ApiOperation(
+      value = "updateBaseKeyValue",
+      notes = "update config key metadata",
+      response = Message.class)
+  @ApiImplicitParams({
+    @ApiImplicitParam(name = "id", required = true, dataType = "Long", value = "config key id"),
+    @ApiImplicitParam(
+        name = "key",
+        required = false,
+        dataType = "String",
+        value = "config key name"),
+    @ApiImplicitParam(name = "name", required = false, dataType = "String", value = "display name"),
+    @ApiImplicitParam(
+        name = "description",
+        required = false,
+        dataType = "String",
+        value = "description"),
+    @ApiImplicitParam(
+        name = "defaultValue",
+        required = false,
+        dataType = "String",
+        value = "default value"),
+    @ApiImplicitParam(
+        name = "validateType",
+        required = false,
+        dataType = "String",
+        value = "validate type"),
+    @ApiImplicitParam(
+        name = "validateRange",
+        required = false,
+        dataType = "String",
+        value = "validate range"),
+    @ApiImplicitParam(
+        name = "boundaryType",
+        required = false,
+        dataType = "Integer",
+        value = "boundary type"),
+    @ApiImplicitParam(
+        name = "treeName",
+        required = false,
+        dataType = "String",
+        value = "tree name"),
+    @ApiImplicitParam(
+        name = "engineType",
+        required = false,
+        dataType = "String",
+        value = "engine type"),
+    @ApiImplicitParam(
+        name = "enName",
+        required = false,
+        dataType = "String",
+        value = "english name"),
+    @ApiImplicitParam(
+        name = "enDescription",
+        required = false,
+        dataType = "String",
+        value = "english description"),
+    @ApiImplicitParam(
+        name = "enTreeName",
+        required = false,
+        dataType = "String",
+        value = "english tree name"),
+    @ApiImplicitParam(
+        name = "templateRequired",
+        required = false,
+        dataType = "Boolean",
+        value = "template required")
+  })
+  @ApiOperationSupport(ignoreParameters = {"req"})
+  @RequestMapping(path = "/baseKeyValue", method = RequestMethod.PUT)
+  public Message updateBaseKeyValue(HttpServletRequest req, @RequestBody ConfigKey configKey)
+      throws ConfigurationException {
+    String username = ModuleUserUtils.getOperationUser(req, "updateBaseKeyValue");
+    logger.info(
+        "User {} is updating config key: id={}, key={}",
+        username,
+        configKey.getId(),
+        configKey.getKey());
+
+    // Permission check
+    checkAdmin(username);
+
+    try {
+      // Update config key with validation
+      configKeyService.updateConfigKey(configKey);
+      logger.info(
+          "Successfully updated config key: id={}, key={}", configKey.getId(), configKey.getKey());
+      return Message.ok().data("configKey", configKey);
+    } catch (org.apache.linkis.configuration.exception.ConfigKeyUpdateException e) {
+      logger.warn("Failed to update config key: {}", e.getMessage());
+      return Message.error(e.getMessage());
+    }
+  }
+
   @ApiOperation(value = "saveBaseKeyValue", notes = "save key", response = Message.class)
   @ApiImplicitParams({
     @ApiImplicitParam(name = "id", required = false, dataType = "Integer", value = "id"),
