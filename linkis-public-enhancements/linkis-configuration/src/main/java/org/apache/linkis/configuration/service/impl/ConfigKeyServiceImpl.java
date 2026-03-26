@@ -204,21 +204,8 @@ public class ConfigKeyServiceImpl implements ConfigKeyService {
     return configMapper.getUserConfigValue(key, user, creator, engineType);
   }
 
-  @Autowired
-  private org.apache.linkis.configuration.validator.ConfigKeyValidator configKeyValidator;
-
   @Override
-  public void updateConfigKey(ConfigKey configKey)
-      throws org.apache.linkis.configuration.exception.ConfigKeyUpdateException {
-    logger.info("Updating config key: id={}, key={}", configKey.getId(), configKey.getKey());
-
-    // Perform three-layer validation
-    configKeyValidator.validate(configKey);
-
-    // Update database record
+  public void updateConfigKey(ConfigKey configKey) {
     configMapper.updateConfigKey(configKey);
-
-    logger.info(
-        "Successfully updated config key: id={}, key={}", configKey.getId(), configKey.getKey());
   }
 }

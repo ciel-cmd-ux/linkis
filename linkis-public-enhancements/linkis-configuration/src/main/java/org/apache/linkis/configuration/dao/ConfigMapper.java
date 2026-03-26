@@ -51,9 +51,6 @@ public interface ConfigMapper {
 
   List<ConfigKey> selectKeyByEngineType(@Param("engineType") String engineType);
 
-  ConfigKey selectKeyByEngineTypeAndKey(
-      @Param("engineType") String engineType, @Param("key") String key);
-
   List<ConfigKey> selectKeyByEngineTypeAndKeyList(
       @Param("engineType") String engineType, @Param("keyList") List<String> keyList);
 

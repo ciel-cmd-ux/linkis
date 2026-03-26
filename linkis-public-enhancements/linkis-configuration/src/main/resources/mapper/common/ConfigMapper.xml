@@ -225,13 +225,6 @@
         </foreach>
     </select>
 
-    <select id="selectKeyByEngineTypeAndKey" resultMap="ConfigKeyMap">
-        SELECT <include refid="Config_Key_Column"/>
-        FROM linkis_ps_configuration_config_key
-        WHERE `engine_conn_type` = #{engineType}
-        AND `key` = #{key}
-    </select>
-
     <select id="selectKeyByKeyIdList" resultMap="ConfigKeyMap">
         SELECT    `id`, `key`, `description`, `name`, `engine_conn_type`, `default_value`, `validate_type`, `validate_range`, `is_hidden`, `is_advanced`, `level`, `treeName`,`boundary_type`, `template_required`
 
